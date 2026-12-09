@@ -15,7 +15,7 @@ export function StageCard({ stage: s, index }: { stage: Stage; index: number }) 
   return (
     <li className={`relative pl-10 md:w-1/2 md:pl-0 ${right ? 'md:ml-auto md:pl-10' : 'md:pr-10'}`}>
       <span
-        className={`absolute left-[5px] top-6 size-[14px] rounded-full ${dot[s.status]} ${right ? 'md:left-[-7px]' : 'md:left-auto md:right-[-7px]'}`}
+        className={`absolute left-1.25 top-6 size-3.5 rounded-full ${dot[s.status]} ${right ? 'md:left-1.75' : 'md:left-auto md:right-1.75'}`}
         aria-hidden
       />
       <article className={`rounded-lg border bg-white p-5 ${s.status === 'current' ? 'border-amber-500 shadow-md' : 'border-slate-200'}`}>
