@@ -1,4 +1,7 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
+import { SiteHeader } from '../components/layout/SiteHeader'
+import { FeatureCard } from '../components/landing/FeatureCard'
+import { VersePreview } from '../components/landing/VersePreview'
 
 export const Route = createFileRoute('/')({ component: Landing })
 
@@ -11,17 +14,9 @@ const features = [
 function Landing() {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
-      <header className="mx-auto flex max-w-5xl items-center justify-between px-6 py-5">
-        <span className="font-serif text-xl font-semibold">Lumen</span>
-        <nav className="flex items-center gap-6 text-sm">
-          <a href="#features" className="hover:underline">Features</a>
-          <Link to="/books" className="hover:underline">Book types</Link>
-          <Link to="/plan" className="hover:underline">Reading plan</Link>
-          <Link to="/read" className="rounded-md bg-slate-900 px-4 py-2 text-white hover:bg-slate-700">
-            Open Bible
-          </Link>
-        </nav>
-      </header>
+      <SiteHeader>
+        <a href="#features" className="hover:underline">Features</a>
+      </SiteHeader>
 
       <section className="mx-auto grid max-w-5xl items-center gap-10 px-6 pb-20 pt-12 md:grid-cols-2">
         <div>
@@ -41,27 +36,18 @@ function Landing() {
           </div>
         </div>
 
-        <div className="rounded-lg bg-slate-900 p-6 text-white shadow-xl">
-          <p className="text-sm text-white/60">John 3:16</p>
-          <p className="mt-3 font-serif text-lg leading-8">
-            For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.
-          </p>
-          <div className="mt-5 rounded-md bg-white/10 p-4 text-sm leading-relaxed">
-            <p className="text-white/60">You ask</p>
-            <p>What does “everlasting life” mean here?</p>
-            <p className="mt-3 text-white/60">Answer</p>
-            <p>In John&apos;s Gospel, it is the life of God himself, beginning the moment someone believes, not only life that never ends…</p>
-          </div>
-        </div>
+        <VersePreview
+          reference="John 3:16"
+          text="For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life."
+          question="What does “everlasting life” mean here?"
+          answer="In John’s Gospel, it is the life of God himself, beginning the moment someone believes, not only life that never ends…"
+        />
       </section>
 
       <section id="features" className="border-t border-slate-200 bg-white">
         <div className="mx-auto grid max-w-5xl gap-10 px-6 py-16 md:grid-cols-3">
           {features.map((f) => (
-            <div key={f.title}>
-              <h2 className="font-serif text-lg font-semibold">{f.title}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">{f.text}</p>
-            </div>
+            <FeatureCard key={f.title} {...f} />
           ))}
         </div>
       </section>
