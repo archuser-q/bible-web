@@ -66,8 +66,8 @@ function Plan() {
             return (
               <li key={s.title} className={`relative pl-10 md:w-1/2 md:pl-0 ${right ? 'md:ml-auto md:pl-10' : 'md:pr-10'}`}>
                 <span
-                  className={`absolute left-[5px] top-6 size-[14px] rounded-full ${dot[s.status]} ${
-                    right ? 'md:left-[-7px]' : 'md:left-auto md:right-[-7px]'
+                  className={`absolute left-1.25 top-6 size-3.5 rounded-full ${dot[s.status]} ${
+                    right ? 'md:left-1.75' : 'md:left-auto md:right-1.75'
                   }`}
                   aria-hidden
                 />
