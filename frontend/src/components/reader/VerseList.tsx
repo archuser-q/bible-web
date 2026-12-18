@@ -13,7 +13,7 @@ export function VerseList({ chapter, size, selection }: Props) {
         const hl = highlights[v.n]
         const isSelected = selected.includes(v.n)
         return (
-          <div key={v.n} className="mb-2">
+          <div key={v.n} id={`verse-${v.n}`} className="mb-2">
             <p>
               <button
                 onClick={() => toggleVerse(v.n)}

@@ -1,16 +1,25 @@
 import { Link } from '@tanstack/react-router'
 import { Brand } from '../layout/Brand'
-import { SearchInput } from '../ui/SearchInput'
+import { SearchInput, type SearchResult } from '../ui/SearchInput'
 
-type Props = { query: string; onQueryChange: (q: string) => void; size: number; onSizeChange: (n: number) => void }
+type Props = {
+  query: string
+  onQueryChange: (q: string) => void
+  results: SearchResult[]
+  onSelectResult: (r: SearchResult) => void
+  size: number
+  onSizeChange: (n: number) => void
+}
 
-export function ReaderHeader({ query, onQueryChange, size, onSizeChange }: Props) {
+export function ReaderHeader({ query, onQueryChange, results, onSelectResult, size, onSizeChange }: Props) {
   return (
     <header className="flex items-center gap-4 border-b border-slate-200 bg-white px-5 py-3">
       <Brand className="text-lg" />
       <SearchInput
         value={query}
         onChange={onQueryChange}
+        results={results}
+        onSelect={onSelectResult}
         placeholder="Search books or verses, e.g. John 3:16"
         className="mx-auto w-full max-w-md"
       />

@@ -5,11 +5,10 @@ type Props = {
   tab: Testament
   onTabChange: (t: Testament) => void
   books: string[]
-  query: string
   activeBook: string
 }
 
-export function BookSidebar({ tab, onTabChange, books, query, activeBook }: Props) {
+export function BookSidebar({ tab, onTabChange, books, activeBook }: Props) {
   return (
     <aside className="hidden overflow-y-auto border-r border-slate-200 bg-white p-4 md:block">
       <SegmentedTabs
@@ -31,7 +30,6 @@ export function BookSidebar({ tab, onTabChange, books, query, activeBook }: Prop
             </button>
           </li>
         ))}
-        {books.length === 0 && <li className="px-3 py-2 text-slate-500">No books match “{query}”.</li>}
       </ul>
     </aside>
   )
